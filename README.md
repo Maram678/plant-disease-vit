@@ -59,6 +59,8 @@ Recorded in the original Kaggle run on the held-out test set of 8,146 images:
 | 1 | 0.5133 | 0.6871 |
 | 2 | 0.7591 | 0.8226 |
 
+![Per-class F1 on the test split](assets/per_class_f1.png)
+
 Corn common rust (F1 0.99) and healthy corn (0.99) are the easiest classes. The weakest include apple cedar rust (0.51), healthy raspberry (0.58) and tomato early blight (0.61).
 
 This repository is a refactor of that notebook with the same architecture, split and hyperparameters. The full training run has not been repeated with the refactored code, so expect small differences.
