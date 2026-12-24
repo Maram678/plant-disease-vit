@@ -1,0 +1,25 @@
+# Hyperparameters match the original Kaggle run unless noted.
+seed: 42
+
+data:
+  root: data/plantvillage   # one sub-folder per class
+  image_size: 224
+  batch_size: 64
+  num_workers: 2
+  val_size: 0.15
+  test_size: 0.15
+
+model:
+  patch_size: 16
+  in_channels: 3
+  embedding_dim: 128
+  num_heads: 4
+  depth: 6
+  mlp_dim: 256
+  dropout: 0.1
+
+training:
+  epochs: 2
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+  output_dir: outputs
