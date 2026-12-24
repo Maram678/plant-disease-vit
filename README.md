@@ -116,4 +116,4 @@ docker run -p 8000:8000 -v "$(pwd)/outputs:/models" plant-disease-vit
 
 ## Source
 
-Refactored from my Kaggle notebook, [VIT_PlantDisease](https://www.kaggle.com/code/maramkhalid67/vit-plantdisease).
+Refactored from my Kaggle notebook, [VIT_PlantDisease](https://www.kaggle.com/code/maramkhalid67/vit-plantdisease). The notebook is currently private on Kaggle, so the link opens only once it is made public.
