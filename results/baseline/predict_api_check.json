@@ -1,0 +1,72 @@
+{
+  "predict_cli": [
+    {
+      "file": "Peach___Bacterial_spot/9c23d3ff-f9c5-49ff-b6a2-2a2583476f84___Rutg._Bact.S 1123.JPG",
+      "true_class": "Peach___Bacterial_spot",
+      "predict_output": [
+        "0.9953  Peach___Bacterial_spot",
+        "0.0008  Strawberry___Leaf_scorch",
+        "0.0006  Tomato___Early_blight"
+      ]
+    },
+    {
+      "file": "Blueberry___healthy/cfc4b434-b51b-4144-accb-89133f47f956___RS_HL 0567.JPG",
+      "true_class": "Blueberry___healthy",
+      "predict_output": [
+        "0.9298  Blueberry___healthy",
+        "0.0431  Apple___healthy",
+        "0.0046  Strawberry___healthy"
+      ]
+    },
+    {
+      "file": "Tomato___Target_Spot/0c2bd887-092f-410d-ac56-9b96110665c8___Com.G_TgS_FL 8285.JPG",
+      "true_class": "Tomato___Target_Spot",
+      "predict_output": [
+        "0.6569  Tomato___Target_Spot",
+        "0.1271  Peach___Bacterial_spot",
+        "0.0440  Tomato___Early_blight"
+      ]
+    },
+    {
+      "file": "Corn_(maize)___Common_rust_/RS_Rust 1861.JPG",
+      "true_class": "Corn_(maize)___Common_rust_",
+      "predict_output": [
+        "0.9952  Corn_(maize)___Common_rust_",
+        "0.0013  Tomato___Late_blight",
+        "0.0004  Blueberry___healthy"
+      ]
+    },
+    {
+      "file": "Raspberry___healthy/7626213e-3f4a-4551-b7f0-3c0915e267d9___Mary_HL 9196.JPG",
+      "true_class": "Raspberry___healthy",
+      "predict_output": [
+        "0.4143  Grape___healthy",
+        "0.2893  Raspberry___healthy",
+        "0.1820  Soybean___healthy"
+      ]
+    }
+  ],
+  "api_request": {
+    "health": {
+      "status": "ok"
+    },
+    "status_code": 200,
+    "true_class": "Peach___Bacterial_spot",
+    "response": {
+      "predictions": [
+        {
+          "class": "Peach___Bacterial_spot",
+          "probability": 0.9953
+        },
+        {
+          "class": "Strawberry___Leaf_scorch",
+          "probability": 0.0008
+        },
+        {
+          "class": "Tomato___Early_blight",
+          "probability": 0.0006
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+[{"stream_name":"stdout","time":0.986876754,"data":"\n"}
+,{"stream_name":"stdout","time":0.98693169,"data":"$ git clone -q -b results-update https://github.com/Maram678/plant-disease-vit /tmp/repo  [t+0s]\n"}
+,{"stream_name":"stdout","time":2.290333315,"data":"\n"}
+,{"stream_name":"stdout","time":2.290365787,"data":"$ git rev-parse HEAD  [t+1s]\n"}
+,{"stream_name":"stdout","time":2.29870445,"data":"5d3846724c28c90c094b4e51412d676fc10a9ce1\n"}
+,{"stream_name":"stdout","time":2.298745879,"data":" \n"}
+,{"stream_name":"stdout","time":2.298750276,"data":"\n"}
+,{"stream_name":"stdout","time":2.2987532330000002,"data":"$ pip install -q -e \".[dev]\"  [t+1s]\n"}
+,{"stream_name":"stdout","time":298.734569879,"data":"colour image folder: /kaggle/input/plantvillage-dataset/plantvillage dataset/color\n"}
+,{"stream_name":"stdout","time":302.335385511,"data":"{\n"}
+,{"stream_name":"stdout","time":302.335444011,"data":"  \"mode\": \"baseline\",\n"}
+,{"stream_name":"stdout","time":302.335452852,"data":"  \"config\": \"configs/default.yaml\",\n"}
+,{"stream_name":"stdout","time":302.33545847,"data":"  \"commit\": \"5d3846724c28c90c094b4e51412d676fc10a9ce1\",\n"}
+,{"stream_name":"stdout","time":302.335482437,"data":"  \"branch\": \"results-update\",\n"}
+,{"stream_name":"stdout","time":302.33548917,"data":"  \"date_utc\": \"2026-12-27 18:16:47\",\n"}
+,{"stream_name":"stdout","time":302.335495114,"data":"  \"python\": \"3.13.18\",\n"}
+,{"stream_name":"stdout","time":302.335501156,"data":"  \"torch\": \"2.11.0+cpu\",\n"}
+,{"stream_name":"stdout","time":302.335526365,"data":"  \"cpu_count\": 4,\n"}
+,{"stream_name":"stdout","time":302.335533932,"data":"  \"gpu\": null,\n"}
+,{"stream_name":"stdout","time":302.335539183,"data":"  \"data_folder\": \"/kaggle/input/plantvillage-dataset/plantvillage dataset/color\"\n"}
+,{"stream_name":"stdout","time":302.335544643,"data":"}\n"}
+,{"stream_name":"stdout","time":302.335549462,"data":"\n"}
+,{"stream_name":"stdout","time":302.33555638,"data":"$ ruff check .  [t+301s]\n"}
+,{"stream_name":"stdout","time":302.350188305,"data":"All checks passed!\n"}
+,{"stream_name":"stdout","time":302.3515494,"data":"\n"}
+,{"stream_name":"stdout","time":302.351585228,"data":"$ python -m pytest -q  [t+301s]\n"}
+,{"stream_name":"stdout","time":415.830648691,"data":"...........                                                              [100%]\n"}
+,{"stream_name":"stdout","time":415.830706786,"data":"11 passed in 110.15s (0:01:50)\n"}
+,{"stream_name":"stdout","time":417.27472837,"data":"\n"}
+,{"stream_name":"stdout","time":417.274777352,"data":"$ python /tmp/timing.py  [t+416s]\n"}
+,{"stream_name":"stdout","time":447.025965999,"data":"images: train 38013 val 8146 test 8146 classes 38\n"}
+,{"stream_name":"stdout","time":447.02601691,"data":"parameters 923814\n"}
+,{"stream_name":"stdout","time":1085.387221154,"data":"TIMING train 2.934 s/batch, eval 0.577 s/batch, estimated 30.3 min per epoch\n"}
+,{"stream_name":"stdout","time":1086.822067259,"data":"\n"}
+,{"stream_name":"stdout","time":1086.822108677,"data":"$ python -m plant_vit.train --config configs/default.yaml  [t+1086s]\n"}
+,{"stream_name":"stdout","time":1399.332230922,"data":"  batch 100/594 | loss 3.2407 | 291s\n"}
+,{"stream_name":"stdout","time":1692.350668083,"data":"  batch 200/594 | loss 2.8480 | 584s\n"}
+,{"stream_name":"stdout","time":1982.940205949,"data":"  batch 300/594 | loss 2.5309 | 874s\n"}
+,{"stream_name":"stdout","time":2272.827157962,"data":"  batch 400/594 | loss 2.2890 | 1164s\n"}
+,{"stream_name":"stdout","time":2564.130010206,"data":"  batch 500/594 | loss 2.0938 | 1456s\n"}
+,{"stream_name":"stdout","time":2906.947383963,"data":"Epoch 1/2 | train loss 1.9446 acc 0.4849 | val loss 1.1605 acc 0.6712 | 1798s\n"}
+,{"stream_name":"stdout","time":3199.531457353,"data":"  batch 100/594 | loss 1.0888 | 293s\n"}
+,{"stream_name":"stdout","time":3488.973205352,"data":"  batch 200/594 | loss 0.9982 | 582s\n"}
+,{"stream_name":"stdout","time":3779.426674929,"data":"  batch 300/594 | loss 0.9546 | 872s\n"}
+,{"stream_name":"stdout","time":4070.699270742,"data":"  batch 400/594 | loss 0.9082 | 1164s\n"}
+,{"stream_name":"stdout","time":4361.81824588,"data":"  batch 500/594 | loss 0.8780 | 1455s\n"}
+,{"stream_name":"stdout","time":4707.368757511,"data":"Epoch 2/2 | train loss 0.8508 acc 0.7501 | val loss 0.6432 acc 0.8101 | 1800s\n"}
+,{"stream_name":"stdout","time":4708.854724776,"data":"\n"}
+,{"stream_name":"stdout","time":4708.854764726,"data":"$ python -m plant_vit.evaluate --checkpoint /tmp/repo/outputs/best.pt --output /tmp/repo/outputs/test_report.json --confusion-output /tmp/repo/outputs/confusion_matrix.json  [t+4708s]\n"}
+,{"stream_name":"stdout","time":4833.361075556,"data":"Accuracy: 0.8146\n"}
+,{"stream_name":"stdout","time":4833.361134487,"data":"Macro F1: 0.7755\n"}
+,{"stream_name":"stdout","time":4834.435226507,"data":"\n"}
+,{"stream_name":"stdout","time":4834.435264782,"data":"$ python /tmp/check.py  [t+4833s]\n"}
+,{"stream_name":"stdout","time":4883.384570384,"data":"TRUE: Peach___Bacterial_spot\n"}
+,{"stream_name":"stdout","time":4883.384628146,"data":"0.9953  Peach___Bacterial_spot\n"}
+,{"stream_name":"stdout","time":4883.384640607,"data":"0.0008  Strawberry___Leaf_scorch\n"}
+,{"stream_name":"stdout","time":4883.384646928,"data":"0.0006  Tomato___Early_blight\n"}
+,{"stream_name":"stdout","time":4883.384652392,"data":"\n"}
+,{"stream_name":"stdout","time":4883.384660147,"data":"TRUE: Blueberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384665473,"data":"0.9298  Blueberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384670691,"data":"0.0431  Apple___healthy\n"}
+,{"stream_name":"stdout","time":4883.384675811,"data":"0.0046  Strawberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384681127,"data":"\n"}
+,{"stream_name":"stdout","time":4883.384686158,"data":"TRUE: Tomato___Target_Spot\n"}
+,{"stream_name":"stdout","time":4883.38469167,"data":"0.6569  Tomato___Target_Spot\n"}
+,{"stream_name":"stdout","time":4883.384697087,"data":"0.1271  Peach___Bacterial_spot\n"}
+,{"stream_name":"stdout","time":4883.384702585,"data":"0.0440  Tomato___Early_blight\n"}
+,{"stream_name":"stdout","time":4883.384708057,"data":"\n"}
+,{"stream_name":"stdout","time":4883.384713405,"data":"TRUE: Corn_(maize)___Common_rust_\n"}
+,{"stream_name":"stdout","time":4883.384718688,"data":"0.9952  Corn_(maize)___Common_rust_\n"}
+,{"stream_name":"stdout","time":4883.384724312,"data":"0.0013  Tomato___Late_blight\n"}
+,{"stream_name":"stdout","time":4883.384730024,"data":"0.0004  Blueberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384735778,"data":"\n"}
+,{"stream_name":"stdout","time":4883.384741318,"data":"TRUE: Raspberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384747321,"data":"0.4143  Grape___healthy\n"}
+,{"stream_name":"stdout","time":4883.384753087,"data":"0.2893  Raspberry___healthy\n"}
+,{"stream_name":"stdout","time":4883.384758874,"data":"0.1820  Soybean___healthy\n"}
+,{"stream_name":"stdout","time":4883.384764664,"data":"\n"}
+,{"stream_name":"stdout","time":4883.384770409,"data":"{\n"}
+,{"stream_name":"stdout","time":4883.384775618,"data":"  \"health\": {\n"}
+,{"stream_name":"stdout","time":4883.384781754,"data":"    \"status\": \"ok\"\n"}
+,{"stream_name":"stdout","time":4883.384787333,"data":"  },\n"}
+,{"stream_name":"stdout","time":4883.384803329,"data":"  \"status_code\": 200,\n"}
+,{"stream_name":"stdout","time":4883.384810254,"data":"  \"true_class\": \"Peach___Bacterial_spot\",\n"}
+,{"stream_name":"stdout","time":4883.384814895,"data":"  \"response\": {\n"}
+,{"stream_name":"stdout","time":4883.38481927,"data":"    \"predictions\": [\n"}
+,{"stream_name":"stdout","time":4883.384823506,"data":"      {\n"}
+,{"stream_name":"stdout","time":4883.384827767,"data":"        \"class\": \"Peach___Bacterial_spot\",\n"}
+,{"stream_name":"stdout","time":4883.384832435,"data":"        \"probability\": 0.9953\n"}
+,{"stream_name":"stdout","time":4883.384836974,"data":"      },\n"}
+,{"stream_name":"stdout","time":4883.384841239,"data":"      {\n"}
+,{"stream_name":"stdout","time":4883.384845738,"data":"        \"class\": \"Strawberry___Leaf_scorch\",\n"}
+,{"stream_name":"stdout","time":4883.384850437,"data":"        \"probability\": 0.0008\n"}
+,{"stream_name":"stdout","time":4883.384854562,"data":"      },\n"}
+,{"stream_name":"stdout","time":4883.38486049,"data":"      {\n"}
+,{"stream_name":"stdout","time":4883.38486429,"data":"        \"class\": \"Tomato___Early_blight\",\n"}
+,{"stream_name":"stdout","time":4883.384868438,"data":"        \"probability\": 0.0006\n"}
+,{"stream_name":"stdout","time":4883.384912952,"data":"      }\n"}
+,{"stream_name":"stdout","time":4883.384917106,"data":"    ]\n"}
+,{"stream_name":"stdout","time":4883.384919809,"data":"  }\n"}
+,{"stream_name":"stdout","time":4883.3849224,"data":"}\n"}
+,{"stream_name":"stdout","time":4884.538635999,"data":"DONE {\"mode\": \"baseline\", \"config\": \"configs/default.yaml\", \"commit\": \"5d3846724c28c90c094b4e51412d676fc10a9ce1\", \"branch\": \"results-update\", \"date_utc\": \"2026-12-27 18:16:47\", \"python\": \"3.13.18\", \"torch\": \"2.11.0+cpu\", \"cpu_count\": 4, \"gpu\": null, \"data_folder\": \"/kaggle/input/plantvillage-dataset/plantvillage dataset/color\", \"wall_seconds\": 4884, \"command_train\": \"python -m plant_vit.train --config configs/default.yaml\", \"command_evaluate\": \"python -m plant_vit.evaluate --checkpoint outputs/best.pt --confusion-output outputs/confusion_matrix.json\"}\n"}
+,{"stream_name":"stderr","time":4887.715247473,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4887.715287567,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4887.995155585,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4887.995186369,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4888.960631616,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4890.199688189,"data":"[NbConvertApp] Writing 295843 bytes to __results__.html\n"}
+]

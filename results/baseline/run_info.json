@@ -1,0 +1,15 @@
+{
+  "mode": "baseline",
+  "config": "configs/default.yaml",
+  "commit": "5d3846724c28c90c094b4e51412d676fc10a9ce1",
+  "branch": "results-update",
+  "date_utc": "2026-12-27 18:16:47",
+  "python": "3.13.18",
+  "torch": "2.11.0+cpu",
+  "cpu_count": 4,
+  "gpu": null,
+  "data_folder": "/kaggle/input/plantvillage-dataset/plantvillage dataset/color",
+  "wall_seconds": 4884,
+  "command_train": "python -m plant_vit.train --config configs/default.yaml",
+  "command_evaluate": "python -m plant_vit.evaluate --checkpoint outputs/best.pt --confusion-output outputs/confusion_matrix.json"
+}
