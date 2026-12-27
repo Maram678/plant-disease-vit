@@ -22,4 +22,5 @@ training:
   epochs: 2
   learning_rate: 0.0003
   weight_decay: 0.0001
+  log_every: 100           # progress print only; does not change training
   output_dir: outputs

@@ -11,13 +11,29 @@ from torchvision.datasets import ImageFolder
 
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD = [0.229, 0.224, 0.225]
+AUGMENTATIONS = ("basic", "strong")
 
 
-def build_transforms(image_size, train=False):
-    """Return the transform pipeline; augmentation is applied to training only."""
-    steps = [transforms.Resize((image_size, image_size))]
-    if train:
-        steps += [transforms.RandomHorizontalFlip(), transforms.RandomRotation(15)]
+def build_transforms(image_size, train=False, augmentation="basic"):
+    """Return the transform pipeline; augmentation is applied to training only.
+
+    "basic" is the original recipe (flip and rotation). "strong" adds a random
+    resized crop, vertical flips and mild colour jitter.
+    """
+    if augmentation not in AUGMENTATIONS:
+        raise ValueError(f"augmentation must be one of {AUGMENTATIONS}")
+    if train and augmentation == "strong":
+        steps = [
+            transforms.RandomResizedCrop(image_size, scale=(0.6, 1.0)),
+            transforms.RandomHorizontalFlip(),
+            transforms.RandomVerticalFlip(),
+            transforms.RandomRotation(15),
+            transforms.ColorJitter(brightness=0.2, contrast=0.2, saturation=0.2),
+        ]
+    else:
+        steps = [transforms.Resize((image_size, image_size))]
+        if train:
+            steps += [transforms.RandomHorizontalFlip(), transforms.RandomRotation(15)]
     steps += [transforms.ToTensor(), transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
     return transforms.Compose(steps)
 
@@ -67,14 +83,19 @@ def build_dataloaders(data_cfg, seed):
 
     dataset = ImageFolder(root)
     splits = split_indices(dataset.targets, data_cfg["val_size"], data_cfg["test_size"], seed)
+    augmentation = data_cfg.get("augmentation", "basic")
+    workers = data_cfg["num_workers"]
     loaders = {}
     for name, indices in zip(("train", "val", "test"), splits):
         is_train = name == "train"
+        transform = build_transforms(data_cfg["image_size"], is_train, augmentation)
         loaders[name] = DataLoader(
-            TransformSubset(dataset, indices, build_transforms(data_cfg["image_size"], is_train)),
+            TransformSubset(dataset, indices, transform),
             batch_size=data_cfg["batch_size"],
             shuffle=is_train,
-            num_workers=data_cfg["num_workers"],
+            num_workers=workers,
+            persistent_workers=workers > 0,
+            pin_memory=torch.cuda.is_available(),
         )
     train_labels = np.asarray(dataset.targets)[splits[0]]
     weights = compute_class_weights(train_labels, len(dataset.classes))
